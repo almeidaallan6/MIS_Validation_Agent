@@ -1,0 +1,66 @@
+2026-03-26 16:00:26  [INFO    ]  ======================================================================
+2026-03-26 16:00:26  [INFO    ]     MIS DATA VALIDATION AGENT  —  START
+2026-03-26 16:00:26  [INFO    ]  ======================================================================
+2026-03-26 16:00:26  [INFO    ]  Input  : input/input.xlsx
+2026-03-26 16:00:26  [INFO    ]  Output : validation_report.xlsx
+2026-03-26 16:00:26  [INFO    ]  Reading Excel file: input/input.xlsx
+2026-03-26 16:00:26  [INFO    ]  SI headers:  ['SI', 'SERIAL_NUMBER', 'NUMBER_OF_BORROWERS', 'NUMBER_OF_ASSET_OWNERS', 'FINANCING_TYPE', 'SI_CREATION_DATE', 'TOTAL_SECURED_AMOUNT', 'ENTITY_MIS_TOKEN', 'TYPE_OF_CHARGE']
+2026-03-26 16:00:26  [INFO    ]  IMM headers: ['IMM', 'ASSET_CATEGORY', 'ASSET_TYPE', 'ASSET_SUB_TYPE', 'LOCALITY', 'CITY', 'DISTRICT', 'STATE', 'PIN_CODE', 'COUNTRY']
+2026-03-26 16:00:26  [INFO    ]  BOR headers: ['BOR', 'SERIAL_NUMBER', 'BORROWER_TYPE', 'INDIVIDUAL_PAN', 'GENDER', 'INDIVIDUAL_NAME', 'FATHER_MOTHER_NAME', 'DATE_OF_BIRTH', 'MOBILE_NUMBER', 'EMAIL', 'ADDRESS_LINE_1', 'CITY', 'DISTRICT', 'STATE', 'PIN_CODE', 'COUNTRY']
+2026-03-26 16:00:26  [INFO    ]    → Found SI row [3]: ENTITY_MIS_TOKEN=ALAHCAHC123
+2026-03-26 16:00:26  [INFO    ]      → IMM row [4]
+2026-03-26 16:00:26  [INFO    ]      → BOR row [5]: serial=1 PAN=CSSDDS7071Rfdgdf
+2026-03-26 16:00:26  [INFO    ]      → BOR row [6]: serial=2 PAN=LKe34tkn09
+2026-03-26 16:00:26  [INFO    ]    → Found SI row [7]: ENTITY_MIS_TOKEN=ALAHCAHC126
+2026-03-26 16:00:26  [INFO    ]      → IMM row [8]
+2026-03-26 16:00:26  [INFO    ]      → BOR row [9]: serial=1 PAN=BYMPG9063Q
+2026-03-26 16:00:26  [INFO    ]      → BOR row [10]: serial=2 PAN=PPPPP0543L
+2026-03-26 16:00:26  [INFO    ]    → Found SI row [11]: ENTITY_MIS_TOKEN=ALAHCAHC127
+2026-03-26 16:00:26  [INFO    ]      → IMM row [12]
+2026-03-26 16:00:26  [INFO    ]      → BOR row [13]: serial=1 PAN=BYMPG9063Q
+2026-03-26 16:00:26  [INFO    ]      → BOR row [14]: serial=2 PAN=PPPP0543L
+2026-03-26 16:00:26  [INFO    ]      → BOR row [15]: serial=2 PAN=PPPPP0543L
+2026-03-26 16:00:26  [INFO    ]  Total loan groups parsed: 3
+2026-03-26 16:00:26  [INFO    ]  
+Parsed 3 loan groups from Excel.
+
+2026-03-26 16:00:26  [INFO    ]  Groq client initialised.
+2026-03-26 16:00:26  [INFO    ]  
+── Starting LLM Validation ────────────────────────────────────────
+
+2026-03-26 16:00:26  [INFO    ]  [1/3] Processing: ALAHCAHC123
+2026-03-26 16:00:26  [INFO    ]    [LLM] Validating group: ALAHCAHC123
+2026-03-26 16:00:26  [INFO    ]      → API call attempt 1/3 for ALAHCAHC123
+2026-03-26 16:00:29  [INFO    ]  HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-26 16:00:29  [INFO    ]      ✓ Response received — status=FAIL, issues=6
+2026-03-26 16:00:29  [INFO    ]    ✓ Done — FAIL | 6 issues
+
+2026-03-26 16:00:30  [INFO    ]  [2/3] Processing: ALAHCAHC126
+2026-03-26 16:00:30  [INFO    ]    [LLM] Validating group: ALAHCAHC126
+2026-03-26 16:00:30  [INFO    ]      → API call attempt 1/3 for ALAHCAHC126
+2026-03-26 16:00:31  [INFO    ]  HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-26 16:00:31  [INFO    ]      ✓ Response received — status=FAIL, issues=5
+2026-03-26 16:00:31  [INFO    ]    ✓ Done — FAIL | 5 issues
+
+2026-03-26 16:00:31  [INFO    ]  [3/3] Processing: ALAHCAHC127
+2026-03-26 16:00:31  [INFO    ]    [LLM] Validating group: ALAHCAHC127
+2026-03-26 16:00:31  [INFO    ]      → API call attempt 1/3 for ALAHCAHC127
+2026-03-26 16:00:34  [INFO    ]  HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-26 16:00:34  [INFO    ]      ✓ Response received — status=FAIL, issues=14
+2026-03-26 16:00:34  [INFO    ]    ✓ Done — FAIL | 14 issues
+
+2026-03-26 16:00:34  [INFO    ]  ── Building Output Report ─────────────────────────────────────────
+2026-03-26 16:00:34  [INFO    ]  Building output Excel: validation_report.xlsx
+2026-03-26 16:00:34  [INFO    ]  Output Excel saved: validation_report.xlsx
+2026-03-26 16:00:34  [INFO    ]  
+======================================================================
+2026-03-26 16:00:34  [INFO    ]     VALIDATION COMPLETE — SUMMARY
+2026-03-26 16:00:34  [INFO    ]  ======================================================================
+2026-03-26 16:00:34  [INFO    ]    Total Groups  : 3
+2026-03-26 16:00:34  [INFO    ]    ✅ PASS        : 0
+2026-03-26 16:00:34  [INFO    ]    ❌ FAIL        : 3
+2026-03-26 16:00:34  [INFO    ]    ⚠️  ERROR       : 0
+2026-03-26 16:00:34  [INFO    ]    Total Issues  : 25
+2026-03-26 16:00:34  [INFO    ]    Report saved  : validation_report.xlsx
+2026-03-26 16:00:34  [INFO    ]    Log saved     : validation_log_20260326_160026.txt
+2026-03-26 16:00:34  [INFO    ]  ======================================================================

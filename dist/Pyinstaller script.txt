@@ -1,0 +1,67 @@
+1. Make sure Python is installed
+
+Check:
+
+python --version
+
+or
+
+python3 --version
+
+If it shows a version (e.g., 3.10+), you're good.
+
+🔹 2. Install PyInstaller using pip
+
+Run this in your terminal or command prompt:
+
+pip install pyinstaller
+
+If that doesn’t work, try:
+
+pip3 install pyinstaller
+🔹 3. Verify installation
+
+Check if it installed correctly:
+
+pyinstaller --version
+🔹 4. (Optional but recommended) Use a virtual environment
+
+This keeps your projects clean:
+
+python -m venv venv
+
+Activate it:
+
+Windows:
+
+venv\Scripts\activate
+
+macOS/Linux:
+
+source venv/bin/activate
+
+Then install again inside it:
+
+pip install pyinstaller
+🔹 5. If you get errors
+
+Common fixes:
+
+Upgrade pip:
+
+python -m pip install --upgrade pip
+
+Use --user:
+
+pip install --user pyinstaller
+
+On Linux, you may need:
+
+sudo pip install pyinstaller
+🚀 After installing
+
+You can create an executable like this:
+
+pyinstaller --onefile your_script.py
+
+If you want, tell me your OS (Windows/Mac/Linux) and I can guide you through creating your first .exe step-by-step.
